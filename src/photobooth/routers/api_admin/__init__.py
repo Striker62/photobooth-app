@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends
 
 from ..auth_dependencies_bearer import get_current_active_user
+from ..api.guest_gallery import admin_router as guest_gallery_router
 from . import auth, buzzer, clock, config, enumerate, event_preparation, files, guestbook, information, multicamera, printers, share, voice_test
 
 __all__ = [
@@ -29,3 +30,4 @@ router.include_router(guestbook.router, dependencies=[Depends(get_current_active
 router.include_router(voice_test.router, dependencies=[Depends(get_current_active_user)])
 router.include_router(clock.router, dependencies=[Depends(get_current_active_user)])
 router.include_router(event_preparation.router, dependencies=[Depends(get_current_active_user)])
+router.include_router(guest_gallery_router, dependencies=[Depends(get_current_active_user)])

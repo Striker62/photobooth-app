@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from . import acquisition, actions, config, debug, filter, mediacollection, photo_upload, processing, share, sse, system, video_guestbook
+from . import acquisition, actions, config, debug, filter, guest_gallery, mediacollection, photo_upload, processing, share, sse, system, video_guestbook
 
 __all__ = [
     "actions",
@@ -30,3 +30,4 @@ router.include_router(sse.router)
 router.include_router(system.router)
 router.include_router(video_guestbook.router)
 router.include_router(photo_upload.router)
+router.include_router(guest_gallery.router)

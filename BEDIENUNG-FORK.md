@@ -76,13 +76,15 @@ Unter **Übersichtsseite → Mediendatenbank → Medien löschen** werden nach e
 
 ## Handyfotos hochladen und drucken
 
+Nach dem Upload führen **Foto öffnen** und **Galerie öffnen** zur eigenen Gästegalerie unter `/#/standalone/guests`. Sie zeigt die gleichen Fotos wie die Fotobox-Galerie. Unter **Admin Center → Übersichtsseite → Gästegalerie** schaltest du mit **Drucken in der Gästegalerie erlauben** die Druckknöpfe für Gäste ein oder aus. Standardmäßig sind sie ausgeblendet. Die normale Box-Galerie verwendet ihre bisherigen Einstellungen. Die Gästegalerie bietet keine Lösch- oder Filterknöpfe. Der Schalter steuert die Oberfläche, bestehende Druck-API-Endpunkte bleiben verfügbar.
+
 Beim Drucken importierter Handyfotos über **Selphy_CP1500_USB** passt die Box das Foto proportional auf eine 3:2-Druckfläche ein. Freie Flächen werden weiß. Hochkantfotos werden dafür um 90 Grad gedreht, damit sie möglichst groß auf das Papier passen.
 
 JPEG-Dateien mit eingebetteten Zusatzbildern (MPO) werden ebenfalls erkannt. Importiert wird das erste Hauptbild als JPEG.
 
 Verbinde das Handy mit dem gleichen lokalen Netz wie die Fotobox. Öffne die Box-Adresse mit `/#/standalone/upload`, zum Beispiel `http://raspi-ddphotobooth-mini:8000/#/standalone/upload`. Die Upload-Seite ist ohne Anmeldung erreichbar.
 
-Mit **Fotos auswählen → Hochladen** importierst du JPEG, PNG und HEIC/HEIF in die Galerie. Maximal 30 MB und 50 Megapixel pro Foto. Die Bilder werden ins JPEG-Format umgewandelt und anhand der gespeicherten Ausrichtung gedreht. Unter **Foto öffnen** oder **Galerie öffnen** kannst du sie ansehen und über den vorhandenen Druckknopf drucken. Der Upload startet keinen automatischen Druck. Fehlgeschlagene Dateien bleiben für einen erneuten Versuch ausgewählt.
+Mit **Fotos auswählen → Hochladen** importierst du JPEG, PNG und HEIC/HEIF in die Galerie. Maximal 30 MB und 50 Megapixel pro Foto. Die Bilder werden ins JPEG-Format umgewandelt und anhand der gespeicherten Ausrichtung gedreht. Unter **Foto öffnen** oder **Galerie öffnen** kannst du sie ansehen. Bei freigegebenem Gästedruck erscheint dort auch der Druckknopf. Der Upload startet keinen automatischen Druck. Fehlgeschlagene Dateien bleiben für einen erneuten Versuch ausgewählt.
 
 ## Sprachauslöser
 
