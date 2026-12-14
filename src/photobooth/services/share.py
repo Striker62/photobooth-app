@@ -11,6 +11,7 @@ from ..database.database import engine
 from ..database.models import Mediaitem, ShareLimits
 from ..utils.exceptions import WrongMediaTypeError
 from ..utils.printer import PrinterStatus, get_printer_status, local_lp_queue, local_print_problem
+from ..utils.print_photo import prepare_selphy_photo
 from .base import BaseService
 from .sse import sse_service
 from .sse.sse_ import SseEventTranslateableFrontendNotification
@@ -140,17 +141,25 @@ class ShareService(BaseService):
 
         share_parameters.pop("filename", None)  # if filename is configured by user, remove it, because the app sets it.
 
+        print_file = None
+        if queue == "Selphy_CP1500_USB" and filename.name.startswith("upload_") and media_type == "image":
+            print_file = prepare_selphy_photo(filename)
+
         try:
             formatted_command = str(action_config.processing.share_command).format(
-                filename=filename,
+                filename=print_file or filename,
                 media_type=media_type,
                 action_config_name=action_config_name,
                 printer_name=action_config.processing.printer_name,
                 **share_parameters,
             )
         except KeyError as exc:
+            if print_file:
+                print_file.unlink(missing_ok=True)
             raise RuntimeError(f"Error in configuration! Parameter {exc} is defined in command but was not configured as parameter!") from exc
         except TypeError as exc:
+            if print_file:
+                print_file.unlink(missing_ok=True)
             # usually this error is prevented by having the pattern= in the pydantic field in config already.
             raise RuntimeError(f"Error in configuration! Probably illegal parameter name defined, error: {exc}") from exc
 
@@ -199,6 +208,10 @@ class ShareService(BaseService):
                 sse_service.dispatch_event(
                     SseEventTranslateableFrontendNotification(color="positive", message_key="share.print_accepted")
                 )
+
+        finally:
+            if print_file:
+                print_file.unlink(missing_ok=True)
 
         updated_current_shares = self.limit_counter_increment(action_config.name)
 

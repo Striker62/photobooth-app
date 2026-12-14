@@ -76,6 +76,8 @@ Unter **Übersichtsseite → Mediendatenbank → Medien löschen** werden nach e
 
 ## Handyfotos hochladen und drucken
 
+Beim Drucken importierter Handyfotos über **Selphy_CP1500_USB** passt die Box das Foto proportional auf eine 3:2-Druckfläche ein. Freie Flächen werden weiß. Hochkantfotos werden dafür um 90 Grad gedreht, damit sie möglichst groß auf das Papier passen.
+
 JPEG-Dateien mit eingebetteten Zusatzbildern (MPO) werden ebenfalls erkannt. Importiert wird das erste Hauptbild als JPEG.
 
 Verbinde das Handy mit dem gleichen lokalen Netz wie die Fotobox. Öffne die Box-Adresse mit `/#/standalone/upload`, zum Beispiel `http://raspi-ddphotobooth-mini:8000/#/standalone/upload`. Die Upload-Seite ist ohne Anmeldung erreichbar.
