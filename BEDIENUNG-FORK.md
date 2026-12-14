@@ -74,6 +74,12 @@ Neue Audio- und Videoaufnahmen heißen zum Beispiel `PB2026-11-14-17-05-09.wav` 
 
 Unter **Übersichtsseite → Mediendatenbank → Medien löschen** werden nach einer gemeinsamen Bestätigung alle Galeriemedien sowie alle gespeicherten Audio- und Videogrüße gelöscht. Die Telefonansage bleibt erhalten.
 
+## Handyfotos hochladen und drucken
+
+Verbinde das Handy mit dem gleichen lokalen Netz wie die Fotobox. Öffne die Box-Adresse mit `/#/standalone/upload`, zum Beispiel `http://raspi-ddphotobooth-mini:8000/#/standalone/upload`. Die Upload-Seite ist ohne Anmeldung erreichbar.
+
+Mit **Fotos auswählen → Hochladen** importierst du JPEG, PNG und HEIC/HEIF in die Galerie. Maximal 30 MB und 50 Megapixel pro Foto. Die Bilder werden ins JPEG-Format umgewandelt und anhand der gespeicherten Ausrichtung gedreht. Unter **Foto öffnen** oder **Galerie öffnen** kannst du sie ansehen und über den vorhandenen Druckknopf drucken. Der Upload startet keinen automatischen Druck. Fehlgeschlagene Dateien bleiben für einen erneuten Versuch ausgewählt.
+
 ## Sprachauslöser
 
 Unter **Admin Center → Mediengästebuch → Sprachtest** kannst du mit **Wörter erkennen** fünf Sekunden frei sprechen. Danach zeigt die Box den von Vosk erkannten Text. Wiederhole das Wort aus normalem Abstand und übernimm einen zuverlässig erkannten Text als Aktivierungswort, Foto- oder Videobefehl. **Gespeicherte Befehle testen** zeigt die Aktion an, die der erkannte Befehl auslösen würde. Der Test löst keine Aufnahme aus. Lade nach dem Speichern die Dienste neu, damit die Gästeansicht die neuen Wörter verwendet.
