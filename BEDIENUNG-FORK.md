@@ -87,6 +87,18 @@ Die Erkennung läuft lokal. Die frühere frei konfigurierbare Zuordnung zu Druck
 
 ## Update prüfen
 
+### Datum und Uhrzeit ohne Internet
+
+Unter **Übersichtsseite → Datum und Uhrzeit** kannst du Datum und Uhrzeit eingeben oder die Zeit des Browsers übernehmen. **Uhrzeit der Box setzen** bestätigen. Die automatische Zeitsynchronisation wird dabei deaktiviert. Zum späteren Einschalten auf dem Pi `sudo timedatectl set-ntp true` ausführen.
+
+Einmalig auf dem Pi mit `sudo visudo -f /etc/sudoers.d/photobooth-clock` folgende Freigabe für Benutzer `pi` eintragen:
+
+```sudoers
+pi ALL=(root) NOPASSWD: /usr/bin/timedatectl set-ntp false, /usr/bin/timedatectl set-time *
+```
+
+Die manuelle Eingabe verwendet die Zeitzone des Browsers. Nach größeren Zeitsprüngen kann eine erneute Admin-Anmeldung erforderlich sein.
+
 Der Installationszweig des Forks ist `main`. Wenn dein bereits installiertes Update-Fenster noch auf `@test/v9.0.0-light-meter` zeigt, ersetze beim nächsten Update im angezeigten Befehl einmalig diese Angabe durch `@main`. Prüfe anschließend die Commit-Kennung im Admin Center.
 
 Falls du den Telefondienst über den bisherigen Quellordner pflegst, stelle auch diesen einmalig auf `main` um. Als Benutzer `pi` ausführen:
