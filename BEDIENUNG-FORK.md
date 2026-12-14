@@ -89,6 +89,8 @@ Die Erkennung läuft lokal. Die frühere frei konfigurierbare Zuordnung zu Druck
 
 ### Datum und Uhrzeit ohne Internet
 
+Nach jedem Pi-Neustart zeigt die Uhrzeitkarte einen Hinweis, bis eine Online-Zeitsynchronisation erkannt oder die Zeit über die Admin-Oberfläche gesetzt wurde. Ein Neustart der Photobooth-App behält eine manuelle Bestätigung für den laufenden Pi-Start bei. Der Status bestätigt den Abgleich, die eingegebenen Werte prüfst du selbst.
+
 Unter **Übersichtsseite → Datum und Uhrzeit** kannst du Datum und Uhrzeit eingeben oder die Zeit des Browsers übernehmen. **Uhrzeit der Box setzen** bestätigen. Die automatische Zeitsynchronisation wird dabei deaktiviert. Zum späteren Einschalten auf dem Pi `sudo timedatectl set-ntp true` ausführen.
 
 Einmalig auf dem Pi mit `sudo visudo -f /etc/sudoers.d/photobooth-clock` folgende Freigabe für Benutzer `pi` eintragen:

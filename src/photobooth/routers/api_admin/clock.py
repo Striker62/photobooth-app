@@ -1,10 +1,16 @@
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/clock", tags=["clock"])
+CONFIRMED_BOOT = Path.home() / ".local/state/photobooth/clock-boot"
+
+
+def boot_id():
+    return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
 
 class ClockUpdate(BaseModel):
@@ -13,7 +19,21 @@ class ClockUpdate(BaseModel):
 
 @router.get("")
 def current_time():
-    return {"time": datetime.now().astimezone().isoformat()}
+    confirmed = False
+    try:
+        confirmed = CONFIRMED_BOOT.read_text().strip() == boot_id()
+    except OSError:
+        pass
+    if not confirmed:
+        try:
+            result = subprocess.run(
+                ["/usr/bin/timedatectl", "show", "--property=NTPSynchronized", "--value"],
+                capture_output=True, text=True, timeout=3,
+            )
+            confirmed = result.returncode == 0 and result.stdout.strip() == "yes"
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return {"time": datetime.now().astimezone().isoformat(), "confirmed": confirmed}
 
 
 @router.put("")
@@ -31,4 +51,11 @@ def set_time(update: ClockUpdate):
                 raise HTTPException(503, "Zeit konnte nicht gesetzt werden. timedatectl-Freigabe auf dem Pi prüfen.")
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise HTTPException(503, "Zeitdienst ist nicht erreichbar.") from exc
+    try:
+        CONFIRMED_BOOT.parent.mkdir(parents=True, exist_ok=True)
+        temporary = CONFIRMED_BOOT.with_suffix(".tmp")
+        temporary.write_text(boot_id())
+        temporary.replace(CONFIRMED_BOOT)
+    except OSError as exc:
+        raise HTTPException(503, "Zeit gesetzt, Bestätigung konnte nicht gespeichert werden.") from exc
     return current_time()
