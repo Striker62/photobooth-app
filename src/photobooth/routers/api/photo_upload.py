@@ -26,8 +26,10 @@ def import_photo(source):
 
     register_heif_opener(thumbnails=False)
     with Image.open(source) as image:
-        if image.format not in ("JPEG", "PNG", "HEIF") or image.width * image.height > MAX_PIXELS:
-            raise HTTPException(422, "Bitte JPEG, PNG oder HEIC mit höchstens 50 Megapixeln auswählen.")
+        if image.format not in ("JPEG", "MPO", "PNG", "HEIF"):
+            raise HTTPException(422, f"Erkanntes Bildformat {image.format} wird nicht unterstützt. Bitte JPEG, PNG oder HEIC auswählen.")
+        if image.width * image.height > MAX_PIXELS:
+            raise HTTPException(422, f"Das Foto hat {image.width} × {image.height} Pixel und überschreitet 50 Megapixel.")
         image.load()
         oriented = ImageOps.exif_transpose(image)
         converted = oriented.convert("RGB")

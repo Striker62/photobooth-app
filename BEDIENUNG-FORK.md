@@ -76,6 +76,8 @@ Unter **Übersichtsseite → Mediendatenbank → Medien löschen** werden nach e
 
 ## Handyfotos hochladen und drucken
 
+JPEG-Dateien mit eingebetteten Zusatzbildern (MPO) werden ebenfalls erkannt. Importiert wird das erste Hauptbild als JPEG.
+
 Verbinde das Handy mit dem gleichen lokalen Netz wie die Fotobox. Öffne die Box-Adresse mit `/#/standalone/upload`, zum Beispiel `http://raspi-ddphotobooth-mini:8000/#/standalone/upload`. Die Upload-Seite ist ohne Anmeldung erreichbar.
 
 Mit **Fotos auswählen → Hochladen** importierst du JPEG, PNG und HEIC/HEIF in die Galerie. Maximal 30 MB und 50 Megapixel pro Foto. Die Bilder werden ins JPEG-Format umgewandelt und anhand der gespeicherten Ausrichtung gedreht. Unter **Foto öffnen** oder **Galerie öffnen** kannst du sie ansehen und über den vorhandenen Druckknopf drucken. Der Upload startet keinen automatischen Druck. Fehlgeschlagene Dateien bleiben für einen erneuten Versuch ausgewählt.
