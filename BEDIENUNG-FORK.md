@@ -4,6 +4,8 @@ Die folgenden Funktionen ergänzen die Photobooth-App 9.0.0 im Striker62-Fork. D
 
 ## Vor dem Einsatz
 
+Beim ersten Öffnen des Admin Centers nach einem Pi-Neustart erscheint **Event vorbereiten** mit den Vorbereitungsschritten. Unter **Text bearbeiten → Text speichern** kannst du den Freitext an deinen Aufbau anpassen. **Erledigt** bestätigt ihn für den laufenden Pi-Start, auch für andere Browser. Über **Event vorbereiten** oberhalb der Admin-Seite öffnest du die Hinweise jederzeit erneut. Beim Neuladen der Photobooth-Dienste bleibt die Bestätigung erhalten.
+
 1. Pi, Buzzer und Selphy einschalten. Unter **Drucker und Buzzer** sollte der Drucker **Bereit** und der Buzzer **Verbunden** anzeigen.
 2. In der Gästeansicht ein Foto mit dem Buzzer auslösen. Bei neuem Licht oder Hintergrund zuerst den Belichtungsmesser nutzen.
 3. Ein Testfoto drucken und Bildausschnitt sowie Farben kontrollieren. Beim getesteten CP1500-Profil mit deaktiviertem Randlosdruck bleiben rund **3 mm Rand je Seite**. Der Ausschnitt entspricht der Livevorschau.
